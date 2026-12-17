@@ -49,7 +49,7 @@ function assertSent(n) {
   const r = run(`file ${n}`);
   assert.equal(r.scratch, 1, r.lines.join('\n'));
   const real = r.cmds.filter((c) => c !== '');
-  assert.deepEqual(real, ['iec', 'cd /sd/', 'rx "test.d64"', 'mount 8 "test.d64"']);
+  assert.deepEqual(real, ['iec', 'cd ^sd/.cache', 'rx "test.d64"', 'mount 8 "test.d64"']);
   assert.ok(r.lines.includes(`header ${n} ${crcHex(n)}`), r.lines.join('\n'));
   assert.ok(r.lines.includes(`data ${crcHex(n)} ${n}`), r.lines.join('\n'));
   assert.ok(!r.lines.some((l) => l.startsWith('stray ')), r.lines.join('\n'));
